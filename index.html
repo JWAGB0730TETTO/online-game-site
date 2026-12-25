@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1f">
+  <title>NEON ARCADE</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="#" aria-label="NEON ARCADEホーム">
+      <span class="brand-mark">N</span>
+      <span>NEON <b>ARCADE</b></span>
+    </a>
+    <nav aria-label="ゲーム一覧">
+      <button class="nav-btn active" data-game="tictactoe">三目並べ</button>
+      <button class="nav-btn" data-game="quiz">クイズ</button>
+      <button class="nav-btn" data-game="typing">タイピング</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="game-view active" id="tictactoe">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">1対1 バトル</p>
+          <h1>三目並べ</h1>
+          <p class="subtitle">並べて勝利を掴め。オンライン対戦にも対応。</p>
+        </div>
+        <div class="mode-switch" aria-label="対戦モード">
+          <button class="mode-btn active" data-mode="cpu">CPU</button>
+          <button class="mode-btn" data-mode="local">ローカル</button>
+          <button class="mode-btn" data-mode="online">オンライン</button>
+        </div>
+      </div>
+
+      <div class="ttt-layout">
+        <div class="panel ttt-panel">
+          <div class="score-row">
+            <div><span class="dot x-dot">×</span><small id="xName">あなた</small><strong id="xScore">0</strong></div>
+            <div class="turn-pill" id="turnLabel">あなたのターン</div>
+            <div><span class="dot o-dot">○</span><small id="oName">CPU</small><strong id="oScore">0</strong></div>
+          </div>
+          <div class="board" id="board" aria-label="三目並べ盤">
+            <button class="cell" data-index="0" aria-label="マス1"></button>
+            <button class="cell" data-index="1" aria-label="マス2"></button>
+            <button class="cell" data-index="2" aria-label="マス3"></button>
+            <button class="cell" data-index="3" aria-label="マス4"></button>
+            <button class="cell" data-index="4" aria-label="マス5"></button>
+            <button class="cell" data-index="5" aria-label="マス6"></button>
+            <button class="cell" data-index="6" aria-label="マス7"></button>
+            <button class="cell" data-index="7" aria-label="マス8"></button>
+            <button class="cell" data-index="8" aria-label="マス9"></button>
+          </div>
+          <button class="primary" id="restartTTT">もう一度対戦</button>
+        </div>
+
+        <aside class="panel online-panel" id="onlinePanel">
+          <h2>オンライン対戦</h2>
+          <p class="panel-copy">ルームを作成するか、相手のルームコードを入力します。</p>
+          <button class="secondary" id="createRoom">ルームを作成</button>
+          <div class="room-row">
+            <input id="roomCode" maxlength="12" placeholder="ルームコード" aria-label="ルームコード">
+            <button class="secondary" id="joinRoom">参加</button>
+          </div>
+          <div class="room-status" id="roomStatus">待機中</div>
+          <div class="chat" id="chat">
+            <div class="chat-messages" id="chatMessages"></div>
+            <form id="chatForm">
+              <input id="chatInput" maxlength="120" placeholder="メッセージ..." autocomplete="off">
+              <button type="submit">送信</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="game-view" id="quiz">
+      <div class="hero"><div><p class="eyebrow">10問チャレンジ</p><h1>クイズバトル</h1><p class="subtitle">制限時間内に正解を選べ。</p></div></div>
+      <div class="panel challenge-panel">
+        <div class="challenge-top"><span id="quizProgress">1 / 10</span><span class="timer" id="quizTimer">15</span></div>
+        <h2 id="quizQuestion">スタートボタンを押してください</h2>
+        <div class="answers" id="quizAnswers"></div>
+        <button class="primary" id="startQuiz">クイズ開始</button>
+      </div>
+    </section>
+
+    <section class="game-view" id="typing">
+      <div class="hero"><div><p class="eyebrow">スピードテスト</p><h1>タイピングチャレンジ</h1><p class="subtitle">60秒でどれだけ正確に打てるか。</p></div></div>
+      <div class="panel challenge-panel">
+        <div class="challenge-top"><span id="typingStats">0 WPM / 100% 精度</span><span class="timer" id="typingTimer">60</span></div>
+        <p class="typing-text" id="typingText"></p>
+        <textarea id="typingInput" placeholder="ここに入力..." disabled aria-label="タイピング入力"></textarea>
+        <button class="primary" id="startTyping">タイピング開始</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
